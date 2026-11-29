@@ -1,0 +1,38 @@
+name: Capture public project screens
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - '.github/workflows/project-screens.yml'
+      - 'scripts/capture-shots.mjs'
+      - 'components/data/public-sites.json'
+permissions:
+  contents: read
+jobs:
+  photograph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Capture signed-out public homepages
+        run: npm run shots -- --all
+        env:
+          SHOTS_OUTPUT_DIR: captures
+      # A missing site should not discard the other captures. Never auto-publish images.
+      - name: Save captures for visual review
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-project-screens
+          path: captures/
+          if-no-files-found: error
+          retention-days: 7
