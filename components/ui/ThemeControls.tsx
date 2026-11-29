@@ -1,7 +1,7 @@
 'use client';
 
 import { Monitor, Moon, Sun } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { languageNames, languageShort, languages, type Language, useI18n } from '../i18n';
 
 type Mode = 'light' | 'dark' | 'system';
@@ -15,10 +15,6 @@ function applyMode(mode: Mode) {
   else root.dataset.theme = mode;
 }
 
-function systemsPrefersDark() {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-
 /**
  * One button that cycles system → light → dark.
  * The first state is "system", so a fresh visitor gets exactly what their OS asks for.
@@ -26,51 +22,26 @@ function systemsPrefersDark() {
 export function ThemeToggle() {
   const { t } = useI18n();
   const [mode, setMode] = useState<Mode>('system');
-  const [mounted, setMounted] = useState(false);
-
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    const initial: Mode = stored === 'light' || stored === 'dark' ? stored : 'system';
-    setMode(initial);
-    setMounted(true);
+    try {
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      const saved: Mode = stored === 'light' || stored === 'dark' ? stored : 'system';
+      setMode(saved);
+      applyMode(saved);
+    } catch { /* The CSS system theme works without storage. */ }
   }, []);
 
-  const cycle = useCallback(() => {
-    setMode((current) => {
-      const next = order[(order.indexOf(current) + 1) % order.length];
-      applyMode(next);
-      try {
-        if (next === 'system') window.localStorage.removeItem(STORAGE_KEY);
-        else window.localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        /* ignore blocked storage */
-      }
-      return next;
-    });
-  }, []);
-
-  // Follow the OS while in "system" mode.
-  useEffect(() => {
-    if (mode !== 'system') return;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const sync = () => {
-      /* nothing to store — CSS media query already handles it */
-      document.documentElement.dataset.theme = media.matches ? 'dark' : 'light';
-    };
-    sync();
-    media.addEventListener('change', sync);
-    return () => media.removeEventListener('change', sync);
-  }, [mode]);
-
-  const resolved = mode === 'system' && mounted ? (systemsPrefersDark() ? 'dark' : 'light') : mode;
-  const Icon = mode === 'system' ? Monitor : resolved === 'dark' ? Sun : Moon;
-
-  const label =
-    mode === 'system'
-      ? t('nav.theme')
-      : mode === 'dark'
-        ? t('nav.themeLight')
-        : t('nav.themeDark');
+  const next = order[(order.indexOf(mode) + 1) % order.length];
+  const cycle = () => {
+    setMode(next);
+    applyMode(next);
+    try {
+      if (next === 'system') window.localStorage.removeItem(STORAGE_KEY);
+      else window.localStorage.setItem(STORAGE_KEY, next);
+    } catch { /* Keep the in-memory choice. */ }
+  };
+  const Icon = mode === 'system' ? Monitor : mode === 'dark' ? Moon : Sun;
+  const label = t(next === 'system' ? 'nav.themeSystem' : next === 'dark' ? 'nav.themeDark' : 'nav.themeLight');
 
   return (
     <button

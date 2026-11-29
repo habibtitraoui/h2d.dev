@@ -1,3 +1,6 @@
+import type { copy } from './copy';
+import publicSites from './public-sites.json';
+
 const whatsappUrl = 'https://wa.me/213797394607';
 
 export const profile = {
@@ -18,20 +21,20 @@ export const profile = {
 export const services = ['Web apps & SaaS', 'E-commerce', 'Business automation', 'Product design'] as const;
 
 /** Filters map 1:1 to this type — no more string matching on display copy. */
-export type Category = 'product' | 'commerce' | 'systems';
+export type Category = 'product' | 'commerce' | 'systems' | 'lab';
 
 /** Where the card visual comes from. `pending` renders an honest labelled frame. */
-export type MediaKind = 'screenshot' | 'product-photo' | 'pending';
+export type MediaKind = 'screenshot' | 'product-photo' | 'brand-art' | 'pending';
 
-export type Screen = readonly [file: string, caption: string];
+export type Screen = readonly [file: string, en: string, fr: string, ar: string];
 
 export type Project = {
   slug: string;
   title: string;
   category: Category;
   /** Suffix for the i18n keys: projectType<n>, projectDescription<n>. */
-  key: number;
-  status: 'live' | 'case-study' | 'local';
+  key: keyof typeof copy.en.work.types;
+  status: 'live' | 'case-study' | 'local' | 'restricted' | 'source';
   tags: readonly string[];
   /** i18n key of a verified outcome. Omitted when there is no real metric. */
   metricKey?: string;
@@ -40,8 +43,6 @@ export type Project = {
   mediaKind: MediaKind;
   /** Primary 16:10 visual. */
   image?: string;
-  /** Secondary mobile capture, shown inside the same browser frame on hover. */
-  mobile?: string;
   /** Multi-screen galleries already in the repo. */
   screens?: readonly Screen[];
   screensDir?: string;
@@ -53,32 +54,26 @@ export type Project = {
  * Order matters: strongest and most polished first.
  * Only the first three with `featured: true` are rendered as large cards.
  */
-export const projects: readonly Project[] = [
+const catalog = [
   {
     slug: 'eduformation',
     title: 'EduFormation',
     category: 'product',
     key: 1,
-    status: 'live',
+    status: 'case-study',
     tags: ['Corporate learning', 'Learning paths', 'Live events'],
-    href: 'https://edu-formation.vercel.app',
     mediaKind: 'screenshot',
     image: '/assets/formation-agency/screen-01.webp',
     screensDir: 'formation-agency',
     screens: [
-      ['screen-01.webp', 'Platform home'],
-      ['screen-02.webp', 'Live events'],
-      ['screen-03.webp', 'Learner progress'],
-      ['screen-04.webp', 'Admin dashboard'],
-      ['screen-05.webp', 'Learning paths'],
-      ['screen-06.webp', 'Course management'],
-      ['screen-07.webp', 'Live-event management'],
-      ['screen-08.webp', 'Learner analytics'],
-      ['screen-09.webp', 'Account management'],
-      ['screen-10.webp', 'Certificate settings'],
-      ['screen-11.webp', 'Certificate preview'],
-      ['screen-12.webp', 'My certificates'],
-      ['screen-13.webp', 'Profile settings'],
+      ['screen-01.webp', 'Platform home', 'Accueil de la plateforme', 'الصفحة الرئيسية للمنصة'],
+      ['screen-02.webp', 'Live events', 'Sessions en direct', 'اللقاءات المباشرة'],
+      ['screen-05.webp', 'Learning paths', 'Parcours de formation', 'مسارات التعلّم'],
+      ['screen-06.webp', 'Course management', 'Gestion des cours', 'إدارة الدورات'],
+      ['screen-07.webp', 'Live-event management', 'Gestion des sessions', 'إدارة اللقاءات'],
+      ['screen-10.webp', 'Certificate settings', 'Réglages des certificats', 'إعدادات الشهادات'],
+      ['screen-11.webp', 'Certificate preview', 'Aperçu du certificat', 'معاينة الشهادة'],
+      ['screen-12.webp', 'My certificates', 'Mes certificats', 'شهاداتي'],
     ],
     featured: true,
   },
@@ -89,18 +84,18 @@ export const projects: readonly Project[] = [
     key: 4,
     status: 'live',
     metricKey: 'projectOutcome04',
-    tags: ['React', 'TypeScript', 'REST APIs'],
-    href: 'https://mercus-ai-lime.vercel.app/',
+    tags: ['React', 'TypeScript', 'Vite'],
+    href: publicSites['mercus-ai'].url,
     code: 'https://github.com/habibtitraoui/mercus.ai',
     mediaKind: 'screenshot',
     image: '/assets/mercus-ai/screen-01.webp',
     screensDir: 'mercus-ai',
     screens: [
-      ['screen-01.webp', 'Hero & product value'],
-      ['screen-02.webp', 'Problem framing'],
-      ['screen-03.webp', 'AI workforce'],
-      ['screen-04.webp', 'Onboarding flow'],
-      ['screen-05.webp', 'Demo contact flow'],
+      ['screen-01.webp', 'Hero & product value', 'Présentation du produit', 'تقديم المنتج'],
+      ['screen-02.webp', 'Problem framing', 'Besoins des équipes', 'احتياجات الفِرق'],
+      ['screen-03.webp', 'AI workforce', 'Équipe d’agents IA', 'فريق وكلاء الذكاء الاصطناعي'],
+      ['screen-04.webp', 'Onboarding flow', 'Premiers pas', 'خطوات البدء'],
+      ['screen-05.webp', 'Demo contact flow', 'Demande de démo', 'طلب عرض توضيحي'],
     ],
     featured: true,
   },
@@ -116,12 +111,9 @@ export const projects: readonly Project[] = [
     image: '/assets/littoral-crm/screen-01.webp',
     screensDir: 'littoral-crm',
     screens: [
-      ['screen-01.webp', 'CRM dashboard'],
-      ['screen-02.webp', 'Tasks & content calendar'],
-      ['screen-03.webp', 'Leads management'],
-      ['screen-04.webp', 'Manager dashboard'],
-      ['screen-05.webp', 'Sales Kanban'],
-      ['screen-06.webp', 'Content Kanban'],
+      ['screen-01.webp', 'CRM dashboard', 'Vue du pipeline commercial', 'نظرة عامة على مسار المبيعات'],
+      ['screen-02.webp', 'Tasks & content calendar', 'Calendrier des tâches', 'تقويم المهام والمحتوى'],
+      ['screen-04.webp', 'Manager dashboard', 'Vue responsable', 'لوحة المدير'],
     ],
     featured: true,
   },
@@ -132,11 +124,9 @@ export const projects: readonly Project[] = [
     key: 10,
     status: 'live',
     tags: ['Next.js', 'Prisma', 'Arabic RTL', 'Tailwind CSS', 'Zod'],
-    href: 'https://amaya-dz.vercel.app',
+    href: publicSites['amaya-dz'].url,
     code: 'https://github.com/habibtitraoui/amaya_dz',
     mediaKind: 'pending',
-    image: '/assets/amaya-dz/desktop.webp',
-    mobile: '/assets/amaya-dz/mobile.webp',
   },
   {
     slug: 'outreach-workspace',
@@ -149,10 +139,7 @@ export const projects: readonly Project[] = [
     image: '/assets/outreach-workspace/leads-dashboard.webp',
     screensDir: 'outreach-workspace',
     screens: [
-      ['leads-dashboard.webp', 'Leads overview'],
-      ['lead-list.webp', 'Lead list'],
-      ['email-templates.webp', 'Email templates'],
-      ['activity.webp', 'Activity log'],
+      ['leads-dashboard.webp', 'Leads overview', 'Vue d’ensemble des prospects', 'نظرة عامة على العملاء المحتملين'],
     ],
   },
   {
@@ -162,7 +149,7 @@ export const projects: readonly Project[] = [
     key: 3,
     status: 'live',
     tags: ['React', 'TypeScript', 'RTL'],
-    href: 'https://classy-house.vercel.app',
+    href: publicSites['classy-house'].url,
     code: 'https://github.com/habibtitraoui/classy-house',
     mediaKind: 'product-photo',
     image: '/assets/classy-house/product.webp',
@@ -175,7 +162,7 @@ export const projects: readonly Project[] = [
     status: 'live',
     metricKey: 'projectOutcome06',
     tags: ['Shopify', 'Liquid', 'E-commerce'],
-    href: 'https://legendailia.com/',
+    href: publicSites['legenda-ilia'].url,
     mediaKind: 'screenshot',
     image: '/assets/legenda-ilia/storefront.webp',
   },
@@ -184,10 +171,10 @@ export const projects: readonly Project[] = [
     title: 'Maysem Al Sharq',
     category: 'commerce',
     key: 7,
-    status: 'live',
+    status: 'case-study',
     metricKey: 'projectOutcome07',
     tags: ['WordPress', 'WooCommerce', 'Custom theming'],
-    href: 'https://maysemalsharq.com/',
+    href: publicSites['maysem-al-sharq'].url,
     mediaKind: 'screenshot',
     image: '/assets/maysem-al-sharq/storefront.webp',
   },
@@ -197,8 +184,9 @@ export const projects: readonly Project[] = [
     category: 'product',
     key: 8,
     status: 'live',
-    tags: ['Responsive design', 'Dental care', 'Appointment booking'],
-    href: 'https://dentalclinic-nine-swart.vercel.app/',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    href: publicSites['puresmile-dental'].url,
+    code: 'https://github.com/habibtitraoui/dental_clinic',
     mediaKind: 'screenshot',
     image: '/assets/puresmile-dental/homepage.webp',
   },
@@ -209,7 +197,8 @@ export const projects: readonly Project[] = [
     key: 9,
     status: 'live',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    href: 'https://voilee.vercel.app/',
+    href: publicSites['voilee'].url,
+    code: 'https://github.com/habibtitraoui/voilee',
     mediaKind: 'screenshot',
     image: '/assets/voilee/storefront.webp',
   },
@@ -220,39 +209,61 @@ export const projects: readonly Project[] = [
     key: 11,
     status: 'live',
     tags: ['React', 'Vite', 'Tailwind CSS', 'TypeScript'],
-    href: 'https://edu-formation.vercel.app',
+    href: publicSites['edu-formation-landing'].url,
     code: 'https://github.com/habibtitraoui/EduFormation',
-    mediaKind: 'pending',
+    mediaKind: 'brand-art',
     image: '/assets/edu-formation-landing/desktop.webp',
-    mobile: '/assets/edu-formation-landing/mobile.webp',
   },
   {
     slug: 'outreach-dashboard',
     title: 'Outreach dashboard',
     category: 'systems',
     key: 12,
-    status: 'live',
+    status: 'restricted',
     tags: ['Node.js', 'Vercel Blob', 'Google APIs'],
     href: 'https://outreach-dashboard-one-lime.vercel.app',
-    code: 'https://github.com/habibtitraoui/outreach-dashboard',
     mediaKind: 'pending',
-    image: '/assets/outreach-dashboard/desktop.webp',
-    mobile: '/assets/outreach-dashboard/mobile.webp',
   },
   {
     slug: 'brahim-cremaillere',
     title: 'Brahim Cremaillère',
     category: 'systems',
     key: 13,
-    status: 'live',
+    status: 'restricted',
     tags: ['Next.js', 'Prisma', 'ImageKit', 'TypeScript'],
     /** Client project: live URL only, the repository stays private. */
     href: 'https://brahim-cremaillere.vercel.app',
     mediaKind: 'pending',
-    image: '/assets/brahim-cremaillere/desktop.webp',
-    mobile: '/assets/brahim-cremaillere/mobile.webp',
   },
-] as const;
+  {
+    slug: 'h2d-portfolio', title: 'H2D.dev', category: 'product', key: 14, status: 'live',
+    tags: ['Next.js', 'React', 'TypeScript'], href: publicSites['h2d-portfolio'].url,
+    code: 'https://github.com/habibtitraoui/h2d.dev', mediaKind: 'pending',
+  },
+  {
+    slug: 'click-tour', title: 'Click Tour', category: 'lab', key: 15, status: 'source',
+    tags: ['HTML', 'CSS', 'JavaScript'], code: 'https://github.com/habibtitraoui/Click_Tour', mediaKind: 'pending',
+  },
+  {
+    slug: 'gst', title: 'Gestion de Stock', category: 'lab', key: 16, status: 'source',
+    tags: ['C#', 'Windows Forms', 'SQL'], code: 'https://github.com/habibtitraoui/gst', mediaKind: 'pending',
+  },
+  {
+    slug: 'tmdb', title: 'TMDB explorer', category: 'lab', key: 17, status: 'source',
+    tags: ['React', 'TypeScript', 'Vite'], code: 'https://github.com/habibtitraoui/tmdb', mediaKind: 'pending',
+  },
+  {
+    slug: 'ecommerce', title: 'E-commerce lab', category: 'lab', key: 18, status: 'source',
+    tags: ['React', 'Express', 'Mongoose'], code: 'https://github.com/habibtitraoui/ecommerce', mediaKind: 'pending',
+  },
+  {
+    slug: 'p0', title: 'P0 · Solo Leveling Arc', category: 'lab', key: 19, status: 'source',
+    tags: ['Python', 'JavaScript', 'C++'], code: 'https://github.com/habibtitraoui/P0', mediaKind: 'pending',
+  },
+] as const satisfies readonly Project[];
+
+export type ProjectSlug = (typeof catalog)[number]['slug'];
+export const projects: readonly (Project & { slug: ProjectSlug })[] = catalog;
 
 export const featuredProjects = projects.filter((project) => project.featured);
 export const remainingProjects = projects.filter((project) => !project.featured);

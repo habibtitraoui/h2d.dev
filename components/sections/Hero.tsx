@@ -1,28 +1,16 @@
 'use client';
 
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, ImageOff, Pause, Play } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ImageOff, Pause, Play } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { proof } from '../data/portfolio';
 import { useI18n } from '../i18n';
 import { BrowserFrame, Shot } from '../ui/BrowserFrame';
 import type { CardProject } from '../data/media';
 
-function hostFor(href?: string) {
-  if (!href) return 'local build';
-  try {
-    return new URL(href).host;
-  } catch {
-    return 'local build';
-  }
-}
-
 export function Hero({ projects }: { projects: CardProject[] }) {
   const { t, lines } = useI18n();
-  /** Every project, strongest first. Ones without a capture show their labelled
-   *  placeholder in the frame instead of being dropped from the carousel. */
-  const strip = [...projects].sort(
-    (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)),
-  );
+  const strip = projects;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -76,10 +64,10 @@ export function Hero({ projects }: { projects: CardProject[] }) {
               {t('hero.primary')}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <a className="btn btn-ghost" href="#work">
+            <Link className="btn btn-ghost" href="/works">
               {t('hero.secondary')}
-              <ArrowDownRight size={16} aria-hidden="true" />
-            </a>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="proof">
@@ -110,7 +98,7 @@ export function Hero({ projects }: { projects: CardProject[] }) {
           onBlurCapture={() => setPaused(false)}
         >
           <BrowserFrame
-            label={hostFor(current.href)}
+            label={current.href ? new URL(current.href).host : t('work.caseStudy')}
             overlay={<span className="frame-tag">{current.title}</span>}
           >
             {hasCapture ? (

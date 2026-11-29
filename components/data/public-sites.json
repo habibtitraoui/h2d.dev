@@ -1,0 +1,11 @@
+{
+  "amaya-dz": { "url": "https://amaya-dz.vercel.app", "identity": "amaya|أمايا|امايا" },
+  "edu-formation-landing": { "url": "https://edu-formation.vercel.app", "identity": "edu.?formation|إيدو.?فورماسيون" },
+  "classy-house": { "url": "https://classy-house.vercel.app", "identity": "classy house|bbf|كوكوط" },
+  "mercus-ai": { "url": "https://mercus-ai-lime.vercel.app", "identity": "mercus" },
+  "voilee": { "url": "https://voilee.vercel.app", "identity": "voil[ée]e" },
+  "puresmile-dental": { "url": "https://dentalclinic-nine-swart.vercel.app", "identity": "pure\\s?smile" },
+  "legenda-ilia": { "url": "https://legendailia.com", "identity": "legenda" },
+  "maysem-al-sharq": { "url": "https://maysemalsharq.com", "identity": "maysem|ميسم" },
+  "h2d-portfolio": { "url": "https://h2ddev.vercel.app", "identity": "h2d\\.dev|habib titraoui" }
+}

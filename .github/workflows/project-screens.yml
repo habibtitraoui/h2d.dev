@@ -1,0 +1,65 @@
+name: Capture public project screens
+on:
+  workflow_dispatch:
+    inputs:
+      save_to_branch:
+        description: Commit captures to this non-production branch for review
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  photograph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Capture signed-out public homepages
+        # A site can be offline; keep the successful captures. No images = failed artifact step.
+        continue-on-error: true
+        run: npm run shots -- --all
+        env:
+          SHOTS_OUTPUT_DIR: captures
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-project-screens
+          path: captures/
+          if-no-files-found: error
+          retention-days: 7
+  save:
+    needs: photograph
+    if: github.ref_type == 'branch' && github.ref_name != github.event.repository.default_branch && inputs.save_to_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-project-screens
+          path: captures
+      - name: Commit only reviewed slugs and fixed image paths to the requesting branch
+        run: |
+          set -eu
+          for slug in $(jq -r 'keys[]' components/data/public-sites.json); do
+            for view in desktop mobile; do
+              file="$slug/live-$view.webp"
+              if test -f "captures/$file"; then
+                install -D -m 644 "captures/$file" "public/assets/$file"
+                git add -- "public/assets/$file"
+              fi
+            done
+          done
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add live project captures for review'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

@@ -1,5 +1,7 @@
 # Vercel project audit — November 2026
 
+> Historical inventory. The new `/works` archive, current scope and actual live screenshot provenance are documented in [README.md](README.md#real-project-screenshots). The former capture limitations below describe the earlier release.
+
 Read-only review of the Vercel account (`habibtitraoui`, team `habibtitraouis-projects`).
 No Vercel project, setting, domain or deployment was changed, redeployed or deleted.
 
@@ -27,7 +29,7 @@ No Vercel project, setting, domain or deployment was changed, redeployed or dele
 Domains on the account: `h2d.dev` only (external DNS, verified). Every other project is
 reachable through its `*.vercel.app` alias.
 
-Nine GitHub repositories have **no** Vercel deployment and are out of scope:
+Five GitHub repositories have **no** Vercel deployment and are out of scope:
 `P0`, `ecommerce`, `gst`, `Click_Tour`, `tmdb` (learning/experiment repos).
 
 ## 2. Existing portfolio vs. deployed projects

@@ -1,149 +1,73 @@
 #!/usr/bin/env node
-/**
- * Capture real desktop + mobile screenshots for portfolio projects.
- *
- *   npm i -D playwright && npx playwright install chromium
- *   npm run shots                 # every pending project
- *   npm run shots -- amaya-dz     # just one
- *   npm run shots -- --all        # re-capture everything, including existing shots
- *
- * Output (16:10, WebP, saved where the site expects them):
- *   public/assets/<slug>/desktop.webp
- *   public/assets/<slug>/mobile.webp
- *
- * The site upgrades a card automatically as soon as the desktop file exists
- * (see components/data/media.ts), so no code change is needed after a capture.
- * Nothing here runs at build time — it is a local, manual step.
- */
-import { mkdir, access } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+/** Photograph only reviewed public landing pages. Never sign in, click CTAs or submit forms. */
+import { existsSync } from 'node:fs';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import sharp from 'sharp';
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const outputRoot = path.join(root, 'public', 'assets');
-
-/** Keep this list in sync with components/data/portfolio.ts. */
-const targets = [
-  { slug: 'amaya-dz', url: 'https://amaya-dz.vercel.app', waitFor: 2500 },
-  { slug: 'edu-formation-landing', url: 'https://edu-formation.vercel.app', waitFor: 2000 },
-  { slug: 'outreach-dashboard', url: 'https://outreach-dashboard-one-lime.vercel.app', waitFor: 2500 },
-  { slug: 'brahim-cremaillere', url: 'https://brahim-cremaillere.vercel.app', waitFor: 2500 },
-];
-
+const root = fileURLToPath(new URL('../', import.meta.url));
+const sites = JSON.parse(await readFile(new URL('../components/data/public-sites.json', import.meta.url), 'utf8'));
+const output = process.env.SHOTS_OUTPUT_DIR || path.join(root, 'public/assets');
 const args = process.argv.slice(2);
-const all = args.includes('--all');
-const only = args.filter((arg) => !arg.startsWith('--'));
-
-async function exists(file) {
-  try {
-    await access(file);
-    return true;
-  } catch {
-    return false;
-  }
+const slugs = args.filter((arg) => arg !== '--all');
+for (const slug of slugs) {
+  if (!Object.hasOwn(sites, slug)) throw new Error(`Not a reviewed public page: ${slug}`);
 }
+const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
+const queue = (slugs.length ? slugs : Object.keys(sites)).filter((slug) => args.includes('--all') ||
+  Object.keys(viewports).some((name) => !existsSync(path.join(output, slug, `live-${name}.webp`))));
 
-async function loadPlaywright() {
+async function photograph(browser, site, viewport, isMobile) {
+  const page = await browser.newPage({ viewport, isMobile, hasTouch: isMobile, deviceScaleFactor: 1,
+    colorScheme: 'light', reducedMotion: 'reduce', serviceWorkers: 'block', acceptDownloads: false });
   try {
-    return await import('playwright');
-  } catch {
-    console.error(
-      '\nPlaywright is not installed. Run:\n\n  npm i -D playwright\n  npx playwright install chromium\n',
-    );
-    process.exit(1);
-  }
-}
-
-/** Accept cookie/consent banners where they exist, without guessing selectors too hard. */
-const DISMISS = [
-  'button:has-text("Accept")',
-  'button:has-text("Accepter")',
-  'button:has-text("قبول")',
-  'button:has-text("Tout accepter")',
-  '[aria-label="Close"]',
-];
-
-async function capture(browser, target) {
-  const dir = path.join(outputRoot, target.slug);
-  const desktopFile = path.join(dir, 'desktop.webp');
-  const mobileFile = path.join(dir, 'mobile.webp');
-
-  if (!all && (await exists(desktopFile))) {
-    console.log(`· ${target.slug}: desktop shot already exists, skipping (use --all to re-capture)`);
-    return;
-  }
-
-  await mkdir(dir, { recursive: true });
-  const page = await browser.newPage({
-    viewport: { width: 1440, height: 900 },
-    deviceScaleFactor: 2,
-    locale: 'en-US',
-    colorScheme: 'light',
-  });
-
-  try {
-    console.log(`→ ${target.slug}: ${target.url}`);
-    const response = await page.goto(target.url, { waitUntil: 'networkidle', timeout: 60_000 });
-    if (response && response.status() >= 400) {
-      throw new Error(`HTTP ${response.status()}`);
+    await page.route('**/*', (route) => ['GET', 'HEAD'].includes(route.request().method()) ? route.continue() : route.abort());
+    const response = await page.goto(site.url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    if (!response?.ok()) throw new Error(`HTTP ${response?.status() ?? 'unavailable'}`);
+    const url = new URL(page.url());
+    if (url.protocol !== 'https:' || url.hostname.replace(/^www\./, '') !== new URL(site.url).hostname || /login|sign-in|admin|dashboard/i.test(url.pathname)) {
+      throw new Error('Not the public landing page');
     }
-
-    for (const selector of DISMISS) {
-      try {
-        const el = page.locator(selector).first();
-        if (await el.isVisible({ timeout: 400 })) await el.click({ timeout: 1000 });
-      } catch {
-        /* no banner matching this selector */
-      }
+    await page.waitForFunction((identity) => {
+      const text = document.body.innerText;
+      return text.trim().length > 100 && new RegExp(identity, 'i').test(document.title + ' ' + text);
+    }, site.identity, { timeout: 8000 });
+    if (await page.locator('input[type=password]:visible').count() ||
+        /just a moment|security checkpoint|access denied|deployment not found|application error|domain (is )?for sale/i.test(await page.title())) {
+      throw new Error('Sign-in, challenge or error page — not captured');
     }
-
-    await page.evaluate(async () => {
-      await new Promise((resolve) => {
-        let y = 0;
-        const step = () => {
-          y += window.innerHeight * 0.8;
-          window.scrollTo(0, y);
-          if (y < document.body.scrollHeight) setTimeout(step, 120);
-          else {
-            window.scrollTo(0, 0);
-            setTimeout(resolve, 500);
-          }
-        };
-        step();
-      });
-    });
-    await page.waitForTimeout(target.waitFor ?? 1500);
-
-    // 16:10 crop anchored to the top of the page — matches the site's frame ratio.
-    await page.screenshot({ path: desktopFile, type: 'webp', quality: 82, clip: { x: 0, y: 0, width: 1440, height: 900 } });
-
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForTimeout(800);
-    await page.screenshot({ path: mobileFile, type: 'webp', quality: 82, clip: { x: 0, y: 0, width: 390, height: 244 } });
-
-    console.log(`  ✓ ${path.relative(root, desktopFile)} + mobile`);
-  } catch (error) {
-    console.error(`  ✗ ${target.slug}: ${error.message}`);
+    await page.waitForLoadState('load', { timeout: 7000 }).catch(() => {});
+    await page.waitForTimeout(1200); // let fonts, above-the-fold images and entrance motion settle
+    // Playwright writes PNG or JPEG, not WebP. Encode the actual browser pixels.
+    return await sharp(await page.screenshot({ type: 'png', animations: 'disabled', timeout: 12000 })).webp({ quality: 84 }).toBuffer();
   } finally {
     await page.close();
   }
 }
 
-const queue = only.length > 0 ? targets.filter((t) => only.includes(t.slug)) : targets;
-if (queue.length === 0) {
-  console.error(`No matching project. Known slugs: ${targets.map((t) => t.slug).join(', ')}`);
-  process.exit(1);
-}
-
-const { chromium } = await loadPlaywright();
-const browser = await chromium.launch();
-
-try {
-  for (const target of queue) {
-    await capture(browser, target);
+if (queue.length) {
+  const browser = await chromium.launch();
+  try {
+    for (const slug of queue) {
+      try {
+        const captures = [];
+        for (const [name, viewport] of Object.entries(viewports)) {
+          captures.push([name, await photograph(browser, sites[slug], viewport, name === 'mobile')]);
+        }
+        const dir = path.join(output, slug);
+        await mkdir(dir, { recursive: true });
+        for (const [name, buffer] of captures) await writeFile(path.join(dir, `live-${name}.webp`), buffer);
+        console.log(`Captured ${slug}: desktop + mobile`);
+      } catch (error) {
+        console.error(`Skipped ${slug}: ${error.message.split('\n')[0]}`);
+        process.exitCode = 1;
+      }
+    }
+  } finally {
+    await browser.close();
   }
-} finally {
-  await browser.close();
+} else {
+  console.log('All requested captures exist. Use --all to refresh.');
 }
-
-console.log('\nDone. Refresh the site — captured cards upgrade themselves.');
