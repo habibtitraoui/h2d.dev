@@ -4,7 +4,7 @@ const projectNotes = {
     title: 'Formation Agency / EduFormation',
     description: 'EduFormation is a corporate learning platform for company training. The app brings together course browsing, learning paths, live events, learner progress and administration tools.',
     note: 'These are real captures from the live application, supplied by Habib. I cropped away the browser chrome and an accidental desktop notification, but left the product screens intact. The home screen shows an early product state, so the portfolio describes the actual flows without claiming adoption or results.',
-    links: [['Open the platform (sign-in required)', 'https://formation-agency.vercel.app']]
+    links: [['Open the platform (sign-in required)', 'https://eduformation.vercel.app']]
   },
   outreach: {
     kicker: '02 — INTERNAL TOOL',

@@ -35,6 +35,12 @@
   letter-spacing: 0;
 }
 
+@media (max-width: 640px) {
+  [dir='rtl'] .hero h1 {
+    font-size: clamp(2rem, 8.8vw, 2.75rem);
+  }
+}
+
 [dir='rtl'] .eyebrow::before {
   /* keep the rule on the inline start edge */
   order: -1;
@@ -43,6 +49,9 @@
 /* Directional icons follow the reading direction */
 [dir='rtl'] .link-arrow svg,
 [dir='rtl'] .view-cue svg,
+[dir='rtl'] .card-details svg,
+[dir='rtl'] .works-cta svg,
+[dir='rtl'] .hero-cta .btn-ghost svg,
 [dir='rtl'] .card-links svg[data-dir] {
   transform: scaleX(-1);
 }
