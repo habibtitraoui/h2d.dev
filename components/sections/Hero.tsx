@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, ImageOff, Pause, Play } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { proof } from '../data/portfolio';
 import { useI18n } from '../i18n';
@@ -18,8 +18,11 @@ function hostFor(href?: string) {
 
 export function Hero({ projects }: { projects: CardProject[] }) {
   const { t, lines } = useI18n();
-  /** Only projects whose real capture exists, strongest first. */
-  const strip = projects.filter((project) => project.media?.ready && project.media.src && project.mediaKind === 'screenshot').slice(0, 5);
+  /** Every project, strongest first. Ones without a capture show their labelled
+   *  placeholder in the frame instead of being dropped from the carousel. */
+  const strip = [...projects].sort(
+    (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)),
+  );
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -45,6 +48,7 @@ export function Hero({ projects }: { projects: CardProject[] }) {
   }, [advance, paused, reduced]);
 
   const current = strip[active];
+  const hasCapture = Boolean(current?.media?.ready && current.media.src);
   const title = lines(t('hero.title'));
 
   if (strip.length === 0) return null;
@@ -109,13 +113,26 @@ export function Hero({ projects }: { projects: CardProject[] }) {
             label={hostFor(current.href)}
             overlay={<span className="frame-tag">{current.title}</span>}
           >
-            <Shot
-              key={current.slug}
-              src={current.media!.src!}
-              alt={`${current.title} — ${t(`work.types.${current.key}` as 'work.types.1')}`}
-              sizes="(max-width: 1080px) 92vw, 560px"
-              priority={active === 0}
-            />
+            {hasCapture ? (
+              <Shot
+                key={current.slug}
+                src={current.media!.src!}
+                alt={`${current.title} — ${t(`work.types.${current.key}` as 'work.types.1')}`}
+                sizes="(max-width: 1080px) 92vw, 560px"
+                priority={active === 0}
+              />
+            ) : (
+              <div className="hero-frame-pending">
+                <p className="pending-badge">
+                  <ImageOff size={12} aria-hidden="true" />
+                  {t('work.noCapture')}
+                </p>
+                <p className="pending-copy">
+                  <strong>{current.title}</strong>
+                  <span>{t('work.mockupNote')}</span>
+                </p>
+              </div>
+            )}
           </BrowserFrame>
 
           <div className="hero-strip-bar">
@@ -158,17 +175,26 @@ export function Hero({ projects }: { projects: CardProject[] }) {
           </div>
 
           <div className="filmstrip" role="group" aria-label={t('hero.visualLabel')}>
-            {strip.map((project, index) => (
-              <button
-                key={project.slug}
-                type="button"
-                aria-pressed={index === active}
-                aria-label={`${t('common.showScreen')}: ${project.title}`}
-                onClick={() => setActive(index)}
-              >
-                <Shot src={project.media!.src!} alt="" sizes="(max-width: 640px) 18vw, 110px" />
-              </button>
-            ))}
+            {strip.map((project, index) => {
+              const thumb = project.media?.ready ? project.media.src : undefined;
+              return (
+                <button
+                  key={project.slug}
+                  type="button"
+                  aria-pressed={index === active}
+                  aria-label={`${t('common.showScreen')}: ${project.title}`}
+                  onClick={() => setActive(index)}
+                >
+                  {thumb ? (
+                    <Shot src={thumb} alt="" sizes="(max-width: 640px) 14vw, 96px" />
+                  ) : (
+                    <span className="filmstrip-fallback" aria-hidden="true">
+                      {project.title.slice(0, 2).toUpperCase()}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
