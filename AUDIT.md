@@ -106,7 +106,7 @@ from assets the projects already publish in their own repositories:
 
 | Card | Source | Note |
 | --- | --- | --- |
-| AMAYA | `public/products/cable-usbc-braided.jpg` from `amaya_dz` | The store's own catalogue photograph, cropped to 16:10. A real product photo, not a capture. |
+| AMAYA | Rebuilt home-page view | Not a live capture — the site could not be reached. Composed to match AMAYA's own source: `#0c0d10` ground, `#f56600` brand buttons, real copy from `(storefront)/page.tsx`, and the store's own catalogue photos. Regenerate with `npm run shots` for the real thing. |
 | EduFormation landing | `public/og.png` from `EduFormation` | The landing page's own OG hero art, inset on a neutral canvas. |
 
 Still pending, with reasons:
