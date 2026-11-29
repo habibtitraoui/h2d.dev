@@ -1,26 +1,13 @@
 'use client';
 
-import { ArrowUpRight, Code2, ExternalLink, ImageOff, TrendingUp } from 'lucide-react';
+import Link from 'next/link';
+import { ProjectStatus } from './works/ProjectStatus';
+import { ArrowRight, Code2, ExternalLink, ImageOff, TrendingUp } from 'lucide-react';
 import type { CardProject } from './data/media';
 import { useI18n } from './i18n';
 import { BrowserFrame, Shot } from './ui/BrowserFrame';
 
 export type { CardProject };
-
-const hostFor = (href?: string) => {
-  if (!href) return 'local build';
-  try {
-    return new URL(href).host;
-  } catch {
-    return 'local build';
-  }
-};
-
-function statusCopy(project: CardProject, t: ReturnType<typeof useI18n>['t']) {
-  if (project.status === 'local') return { label: t('work.localFirst'), className: 'status--local' };
-  if (project.status === 'case-study') return { label: t('work.caseStudy'), className: 'status--study' };
-  return { label: t('work.live'), className: '' };
-}
 
 function CardVisual({ project, sizes }: { project: CardProject; sizes: string }) {
   const { t } = useI18n();
@@ -28,16 +15,14 @@ function CardVisual({ project, sizes }: { project: CardProject; sizes: string })
 
   // A real capture exists: screenshot projects get the browser frame, photo-led ones don't.
   if (hasCapture) {
-    const alt = `${project.title} — ${t(
-      project.mediaKind === 'product-photo' ? 'work.productPhotoAlt' : 'work.screenshotAlt',
-    )}`;
+    const alt = `${project.title} — ${t(`archive.${project.media.kind!}`)}`;
 
-    if (project.mediaKind === 'product-photo') {
+    if (project.media.kind === 'productPhoto' || project.media.kind === 'brandArt') {
       return <Shot src={project.media.src!} alt={alt} sizes={sizes} position="center 45%" />;
     }
 
     return (
-      <BrowserFrame label={hostFor(project.href)}>
+      <BrowserFrame label={project.href ? new URL(project.href).host : t('work.caseStudy')}>
         <Shot src={project.media.src!} alt={alt} sizes={sizes} />
       </BrowserFrame>
     );
@@ -61,9 +46,8 @@ function CardVisual({ project, sizes }: { project: CardProject; sizes: string })
 
 export function ProjectCard({ project, featured = false }: { project: CardProject; featured?: boolean }) {
   const { t } = useI18n();
-  const status = statusCopy(project, t);
-  const type = t(`work.types.${project.key}` as 'work.types.1');
-  const description = t(`work.descriptions.${project.key}` as 'work.descriptions.1');
+  const type = t(`work.types.${project.key}`);
+  const description = t(`work.descriptions.${project.key}`);
   const metric = project.metricKey ? t(`work.outcomes.${project.key}` as 'work.outcomes.4') : undefined;
   const shortMetric = metric ? metric.split('·')[0].trim() : undefined;
   const sizes = featured
@@ -85,10 +69,7 @@ export function ProjectCard({ project, featured = false }: { project: CardProjec
       <div className="card-body">
         <p className="card-kicker">
           <span>{type}</span>
-          <span className={`status ${status.className}`}>
-            <i aria-hidden="true" />
-            {status.label}
-          </span>
+          <ProjectStatus status={project.status} />
         </p>
 
         <h3>{project.title}</h3>
@@ -108,6 +89,9 @@ export function ProjectCard({ project, featured = false }: { project: CardProjec
         </ul>
 
         <div className="card-links">
+          <Link className="card-details" href={`/works/${project.slug}`}>
+            {t('archive.read')}<span className="sr-only">: {project.title}</span><ArrowRight size={13} aria-hidden="true" />
+          </Link>
           {project.href && (
             <a href={project.href} target="_blank" rel="noopener noreferrer">
               {t('work.visit')}
@@ -122,26 +106,9 @@ export function ProjectCard({ project, featured = false }: { project: CardProjec
               <span className="sr-only">({t('common.newTab')})</span>
             </a>
           )}
-          {!project.href && !project.code && <span className="muted">{t('work.localFirst')}</span>}
         </div>
       </div>
 
-      {project.href && (
-        <>
-          <a
-            className="card-stretch"
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={-1}
-            aria-hidden="true"
-          />
-          <span className="view-cue" aria-hidden="true">
-            {t('work.viewProject')}
-            <ArrowUpRight size={13} />
-          </span>
-        </>
-      )}
     </article>
   );
 }

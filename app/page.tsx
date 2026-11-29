@@ -7,5 +7,6 @@ import { projects } from '@/components/data/portfolio';
  * so cards show real screenshots when present and an honest placeholder when not.
  */
 export default function Page() {
-  return <PortfolioPage projects={toCardProjects(projects)} />;
+  const selection = projects.filter((project) => project.featured || ['amaya-dz', 'classy-house', 'voilee'].includes(project.slug));
+  return <PortfolioPage projects={toCardProjects(selection)} />;
 }

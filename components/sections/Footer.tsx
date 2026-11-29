@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Code2, Mail, MessageCircle } from 'lucide-react';
 import { profile } from '../data/portfolio';
 import { useI18n } from '../i18n';
@@ -35,10 +36,10 @@ export function Footer() {
       <div className="shell">
         <div className="footer-top">
           <div>
-            <a className="brand" href="#top" aria-label="H2D.dev — home">
+            <Link className="brand" href="/" aria-label="H2D.dev — home">
               H2D<span className="dot">.</span>
               <small>dev</small>
-            </a>
+            </Link>
             <p className="footer-tagline">{t('footer.tagline')}</p>
           </div>
 

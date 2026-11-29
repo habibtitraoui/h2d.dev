@@ -4,8 +4,9 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { PortfolioPage } from '@/components/PortfolioPage';
-import { LANGUAGE_BOOTSTRAP } from '@/components/i18n';
+import { siteUrl } from '@/components/data/site';
+import { SiteShell } from '@/components/SiteShell';
+import { LANGUAGE_BOOTSTRAP } from '@/components/data/language-bootstrap';
 import { profile, projects } from '@/components/data/portfolio';
 
 const display = localFont({
@@ -38,8 +39,6 @@ const arabic = localFont({
   fallback: ['Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
   adjustFontFallback: false,
 });
-
-const siteUrl = 'https://h2d.dev';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -150,13 +149,14 @@ const structuredData = {
     },
     {
       '@type': 'ItemList',
-      name: 'Selected work',
+      name: 'Works',
+      url: `${siteUrl}/works`,
       numberOfItems: projects.length,
-      itemListElement: projects.slice(0, 9).map((project, index) => ({
+      itemListElement: projects.map((project, index) => ({
         '@type': 'ListItem',
         position: index + 1,
         name: project.title,
-        ...(project.href ? { url: project.href } : {}),
+        url: `${siteUrl}/works/${project.slug}`,
       })),
     },
   ],
@@ -164,7 +164,7 @@ const structuredData = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" className={`${display.variable} ${body.variable} ${arabic.variable}`}>
+    <html suppressHydrationWarning lang="en" dir="ltr" className={`${display.variable} ${body.variable} ${arabic.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <script dangerouslySetInnerHTML={{ __html: LANGUAGE_BOOTSTRAP }} />
@@ -174,7 +174,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        {children}
+        <SiteShell>{children}</SiteShell>
         <Analytics />
         <SpeedInsights />
       </body>

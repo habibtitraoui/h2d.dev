@@ -1,18 +1,21 @@
 'use client';
 
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
 import { LanguageSwitcher, ThemeToggle } from '../ui/ThemeControls';
 
 const links = [
-  { href: '#work', key: 'nav.work' },
-  { href: '#process', key: 'nav.process' },
-  { href: '#about', key: 'nav.about' },
+  { href: '/works', key: 'nav.work' },
+  { href: '/#process', key: 'nav.process' },
+  { href: '/#about', key: 'nav.about' },
 ] as const;
 
 export function Header() {
   const { t } = useI18n();
+  const path = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -42,26 +45,26 @@ export function Header() {
   return (
     <header className="site-header" data-scrolled={scrolled}>
       <div className="header-inner shell">
-        <a className="brand" href="#top" aria-label="H2D.dev — home">
+        <Link className="brand" href="/" onClick={() => setOpen(false)} aria-label="H2D.dev — home">
           H2D<span className="dot">.</span>
           <small>dev</small>
-        </a>
+        </Link>
 
         <nav className="nav" aria-label={t('nav.mainNav')}>
           {links.map((link) => (
-            <a key={link.href} className="nav-link" href={link.href}>
+            <Link key={link.href} className="nav-link" aria-current={link.href === path ? 'page' : path.startsWith(`${link.href}/`) ? 'location' : undefined} href={link.href}>
               {t(link.key)}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="header-actions">
           <LanguageSwitcher />
           <ThemeToggle />
-          <a className="btn btn-primary" href="#contact">
+          <Link className="btn btn-primary" href="/#contact">
             {t('nav.talk')}
             <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          </Link>
           <button
             type="button"
             className="icon-btn nav-toggle"
@@ -78,13 +81,13 @@ export function Header() {
       <div className="mobile-menu" id="mobile-menu" data-open={open}>
         <nav aria-label={t('nav.mainNav')}>
           {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+            <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
               {t(link.key)}
-            </a>
+            </Link>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)}>
+          <Link href="/#contact" onClick={() => setOpen(false)}>
             {t('nav.talk')} <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          </Link>
           <div className="menu-foot">
             <span className="eyebrow" style={{ margin: 0 }}>
               {t('nav.available')}

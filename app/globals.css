@@ -1155,8 +1155,10 @@ ul {
   font-weight: 500;
 }
 
-/* The whole featured card is clickable via a stretched link */
-.card-stretch {
+/* Stretch the notes link to the card; keep the separate external links above it. */
+.card-links .card-details { position: static; color: var(--accent-text); }
+.card-details::after {
+  content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -2028,7 +2030,7 @@ ul {
     display: none;
   }
 
-  body {
+  body:has(.mobile-bar) {
     padding-bottom: 72px;
   }
 }
@@ -2194,3 +2196,6 @@ ul {
 .about-langs-label {
   margin: 0;
 }
+
+.works-cta { margin-top: var(--s-6); }
+.nav-link[aria-current] { background: var(--accent-soft); color: var(--accent-text); }

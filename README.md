@@ -1,137 +1,82 @@
 # H2D.dev — portfolio
 
-Personal portfolio for Habib Titraoui, independent software engineer.
-Next.js 16 (App Router) · React 19 · TypeScript · no UI framework, no CSS framework.
+Habib Titraoui’s software portfolio. Next.js 16 App Router, React 19, TypeScript and self-hosted fonts. The home page features selected work; **[/works](https://h2ddev.vercel.app/works)** is the full, searchable project index.
 
 ```sh
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
-npm run lint     # tsc --noEmit
-npm run shots    # capture project screenshots (needs Playwright, see below)
+npm ci
+npm run dev            # development server
+npm run build          # includes HTML for every documented project
+npm start              # serve the production build
+npm run lint           # TypeScript
 ```
 
-## Structure
+## Project files
 
-```
-app/
-  layout.tsx        metadata, fonts, theme + language bootstrap, Person JSON-LD
-  page.tsx          server component: resolves which captures exist on disk
-  globals.css       design tokens, layout, components, motion, breakpoints
-  rtl.css           Arabic type + direction corrections
-  fonts/            self-hosted woff2 (Bricolage Grotesque, DM Sans, Cairo)
-  sitemap.ts, robots.ts
-components/
-  PortfolioPage.tsx language provider + page shell
-  data/portfolio.ts single source of truth for projects, claims and contact details
-  data/media.ts     server-only: does the screenshot exist yet?
-  i18n.tsx          EN / FR / AR copy, typed keys, language switcher
-  ProjectCard.tsx   one card component for featured and compact variants
-  ui/               BrowserFrame, Reveal, ThemeControls
-  sections/         Header, Hero, Services, Projects, Approach, About,
-                    Testimonials, Contact, ContactForm, MobileBar, Footer
-scripts/
-  capture-shots.mjs real desktop + mobile captures, 16:10, WebP
-```
+`/works/[slug]` contains a walkthrough, build notes, tools and access information, plus links and screenshots when available. English, French and Arabic share the same URLs; the saved language, direction and colour theme apply across navigation. The index, notes, links and first gallery image are rendered in the initial HTML. The gallery can switch between views or open the original WebP at full size.
 
-## Adding a project
+The November 2026 index covers **19 projects**: the 13 previous portfolio entries, the portfolio itself, and five public source-only studies (Click Tour, GST, TMDB, E-commerce lab and P0). Source-only studies are grouped under **Lab**, not described as live deployments. The EduFormation learning platform is distinct from its public brand site, and the local outreach tool is distinct from the hosted snapshot.
 
-1. Add an entry to `projects` in `components/data/portfolio.ts`:
+| Where | Responsibility |
+| --- | --- |
+| `components/data/portfolio.ts` | Stable slugs, titles, types, status, tags, approved links, archive screens, home selection |
+| `components/data/project-notes.ts` | Authored walkthrough and implementation notes in EN / FR / AR. TypeScript requires notes for every slug. |
+| `components/data/copy.ts` | Translated UI, short descriptions and project types; shared with server-generated metadata |
+| `components/data/public-sites.json` | Allowlist of reviewed public homepages and expected brand identifiers for photography |
+| `components/data/media.ts` | Resolves files on disk during the build; labels live captures, archive screenshots, product photos and brand art separately |
+| `app/works/` | Archive and static detail routes, page-specific SEO, archive styling |
+| `components/works/` | Directory filters and search, project files, accessible screen gallery |
+| `components/SiteShell.tsx` | Shared navigation, language provider, skip link and footer |
 
-   ```ts
-   {
-     slug: 'my-project',            // also the folder name under public/assets/
-     title: 'My Project',
-     category: 'product',           // 'product' | 'commerce' | 'systems' — drives the filters
-     key: 14,                       // i18n key suffix: work.types.14, work.descriptions.14
-     status: 'live',                // 'live' | 'case-study' | 'local'
-     tags: ['Next.js', 'Prisma'],   // from the repo's package.json, not guesswork
-     metricKey: 'projectOutcome14', // only when a real, verified number exists
-     href: 'https://…',             // omit for private/internal work
-     code: 'https://github.com/…',  // omit when the repo is private
-     mediaKind: 'screenshot',       // 'screenshot' | 'product-photo' | 'pending'
-     featured: false,               // the three best projects only
-   }
-   ```
+### Adding a project
 
-2. Add the copy in **all three** languages under `work.types.14` and
-   `work.descriptions.14` in `components/i18n.tsx`.
-3. Add the capture: `public/assets/my-project/desktop.webp` (+ optional `mobile.webp`).
-4. Nothing else. Cards, filters, counts, the hero strip and the proof row follow from
-   the data.
+1. Add a catalogue entry with a unique slug and numeric copy key. Only include public, intentional links. Use `restricted` for non-public workspaces and `source` for repository-only studies.
+2. Add its type and short description to each language in `copy.ts`, and its two documentation sections to `project-notes.ts`. Use public README/implementation evidence, not assumed features. Related projects can link to one another by slug.
+3. For a reviewed public homepage, add it to `public-sites.json` and capture it as described below. For existing case-study imagery, declare an archive gallery with translated captions. **Do not add private records or credentials.**
+4. Build and run the checks. Routes, links, sitemap entries and counts follow the catalogue. An unknown slug returns 404; missing images do not produce broken image URLs.
 
-The featured cards are simply the projects with `featured: true` (currently three).
-Order in the array is the display order: strongest first.
+## Real project screenshots
 
-## Screenshots
+The [capture run](https://github.com/habibtitraoui/h2d.dev/actions/runs/46272045967) on **29 November 2026** produced the desktop and mobile images shipped with these pages:
 
-`npm run shots` visits each pending project at 1440×900 and 390×844, waits for
-network idle, scrolls through the page to trigger lazy content, and writes 16:10
-WebP captures to `public/assets/<slug>/`.
+| Project | Public capture origin |
+| --- | --- |
+| AMAYA | `amaya-dz.vercel.app` |
+| Classy House | `classy-house.vercel.app` |
+| EduFormation brand site | `edu-formation.vercel.app` |
+| H2D.dev | `h2ddev.vercel.app` |
+| Legenda Ilia | `legendailia.com` |
+| Mercus.ai | `mercus-ai-lime.vercel.app` |
+| PureSmile | `dentalclinic-nine-swart.vercel.app` |
+| VOILÉE | `voilee.vercel.app` |
+
+Each pair is a signed-out Chromium viewport (1440×900 and 390×844), encoded as WebP and served locally from `public/assets/<slug>/live-{desktop,mobile}.webp`. These are not AI renderings. Maysem Al Sharq did not yield a validated live capture in this run; its existing storefront screenshot is labelled **Archive screenshot**. Existing reviewed platform/CRM views remain archival, and the outreach workspace overview is cropped to exclude contact data. The hosted outreach and garage workspaces are not capture targets. No sign-in, source dataset, customer/vehicle record or private repository link is needed to build this site.
+
+### Refresh images
+
+On a machine with a browser and network access to the public sites:
 
 ```sh
-npm i -D playwright
+npm ci
+npx playwright install --with-deps chromium
+npm run shots                      # only missing pairs
+npm run shots -- --all amaya-dz    # refresh one pair
+npm run shots -- --all             # refresh all approved public pages
+```
+
+Or run **Capture public project screens** under GitHub Actions (manual dispatch once the workflow is on the default branch). By default it returns an artifact for review. Optionally save the images to the **requesting non-production branch**; the workflow never pushes to the default branch or deploys the site. `SHOTS_OUTPUT_DIR` overrides the local output directory for staging.
+
+The script uses fresh browser contexts, makes no form submissions, checks the response, origin and page identity, and rejects authentication/error pages. Both viewports must succeed before replacing a pair. A failed site is reported and does not discard successful captures. Review images before publishing. No browser, GitHub/Vercel credentials or screenshot service is needed at build or request time.
+
+## Verification and deployment
+
+```sh
+# With a local production server already running:
 npx playwright install chromium
-npm run shots                 # only projects without a desktop.webp
-npm run shots -- amaya-dz     # one project
-npm run shots -- --all        # re-capture everything
+npm run check:works
 ```
 
-`app/page.tsx` checks the filesystem at build time. A project renders the honest
-"No capture yet" placeholder until its file exists, then upgrades itself — no code
-change, no fake mockups in the meantime. The placeholder is a neutral skeleton wash
-with the project name, never a fabricated interface. Playwright is intentionally **not** a project
-dependency; it is only needed to run the script locally.
+The smoke check verifies every directory route and sitemap entry, the 404, filters/search, gallery selection, private/source fallbacks, mobile navigation, Arabic RTL and preference persistence. `TEST_BASE_URL` and `CHROMIUM_EXECUTABLE_PATH` can override the local test origin and browser executable.
 
-## Design system
+Vercel uses the existing Next.js project and its normal `npm run build`. Canonical and sitemap URLs use the verified production alias by default; set `SITE_URL` if a custom domain is assigned. Screenshots are versioned alongside the pages. No runtime sync to private repos or deployments is performed.
 
-All tokens live at the top of `app/globals.css`:
-
-- **Brand colour**: blue (`--accent`) across CTAs, links and highlights. `--accent-text`
-  is the AA-safe variant used for text on the page background.
-- **Type**: `--font-display` (Bricolage Grotesque) for headings, `--font-body`
-  (DM Sans) for text, `--font-arabic` (Cairo) applied automatically under `[dir="rtl"]`.
-  All three are self-hosted through `next/font/local`, so there are no external font
-  requests and no layout shift.
-- **Space**: `--s-1 … --s-10` (4px scale) plus `--section-y` for section rhythm.
-- **Radius**: `--r-xs … --r-xl`.
-- **Themes**: light and dark, chosen from tokens. With no JavaScript the page follows
-  `prefers-color-scheme`; the toggle cycles system → light → dark and stores the choice.
-- **Motion**: one reveal pattern (fade + 20px, 360ms, ease-out, `--i` stagger) and one
-  card-in pattern for filtering. Everything is disabled under
-  `prefers-reduced-motion: reduce`, including the hero rotation.
-
-## Accessibility
-
-- Landmarks and a skip link, one `h1`, ordered headings, `aria-labelledby` on sections.
-- Filters and language options are `aria-pressed` buttons; the hero carousel has
-  labelled previous/next/slide controls and an explicit pause button (WCAG 2.2.2).
-- Visible focus rings on every interactive element (`:focus-visible`, 2px + offset).
-- Every text/background pair in both themes was checked against WCAG AA
-  (body text ≥ 4.5:1, large text and UI ≥ 3:1).
-- Decorative SVG is `aria-hidden`; screenshots have descriptive alt text; external
-  links announce that they open in a new tab.
-- RTL uses logical properties (`inset-inline`, `margin-inline`, `padding-inline`) plus
-  `rtl.css` for type, mirrored arrows and numerals.
-
-## SEO
-
-`metadataBase`, title template, description, canonical, `hreflang` alternates,
-Open Graph and Twitter cards (`public/opengraph-image.png`, 1200×630), `Person` +
-`WebSite` + `ItemList` JSON-LD, `sitemap.xml` and `robots.txt`.
-
-## Legacy files
-
-`index.html`, `styles.css`, `script.js` and `build.mjs` are the pre-Next.js static
-version. They are no longer served (Next.js only serves `app/` and `public/`) and are
-kept only for reference. Safe to delete once you are happy with the new site.
-
-## Before going live
-
-- Replace the three placeholder testimonials (`testimonials.items.*` in
-  `components/i18n.tsx`). They are labelled as placeholders in the UI on purpose.
-- Confirm the project metrics shown on cards and in the hero proof row.
-- Run `npm run shots` for the four projects waiting on captures.
-- Confirm the contact email address and the project links.
-
-See `AUDIT.md` for the Vercel project review, the chosen additions and what was skipped.
+`app/globals.css` and `app/rtl.css` hold the shared design system; `app/works/works.css` is scoped to the archive. `index.html`, `styles.css`, `script.js` and `build.mjs` are the older static site and are not served by Next.js. `AUDIT.md` records the earlier inventory. The home page still labels its placeholder testimonials; replace these with approved quotes before using them as endorsements.
