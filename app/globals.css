@@ -48,13 +48,18 @@
   --dur: 240ms;
   --dur-slow: 360ms;
 
-  /* Accent — burnt copper. Light theme value is tuned for AA on paper. */
-  --accent: #b4431e;
-  --accent-hover: #993617;
-  --accent-soft: #b4431e14;
-  --accent-soft-strong: #b4431e24;
-  --accent-ink: #fffaf7;
-  --accent-text: #a03a17;
+  /* Brand accent — blue, with white-safe fills and a readable text variant. */
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #2563eb14;
+  --accent-soft-strong: #2563eb24;
+  --accent-ink: #ffffff;
+  --accent-text: #1d4ed8;
+
+  /* Primary actions share the brand accent. */
+  --button-primary: var(--accent);
+  --button-primary-hover: var(--accent-hover);
+  --button-primary-ink: var(--accent-ink);
 
   /* Surfaces & ink — warm paper */
   --bg: #faf8f5;
@@ -78,12 +83,16 @@
 }
 
 [data-theme='dark'] {
-  --accent: #ff7a45;
-  --accent-hover: #ff9066;
-  --accent-soft: #ff7a4517;
-  --accent-soft-strong: #ff7a452b;
-  --accent-ink: #1a0e06;
-  --accent-text: #ff9a70;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #3b82f617;
+  --accent-soft-strong: #3b82f62b;
+  --accent-ink: #ffffff;
+  --accent-text: #60a5fa;
+
+  --button-primary: var(--accent);
+  --button-primary-hover: var(--accent-hover);
+  --button-primary-ink: var(--accent-ink);
 
   --bg: #0d0b0a;
   --bg-deep: #090807;
@@ -108,12 +117,15 @@
 /* No JavaScript: follow the OS. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --accent: #ff7a45;
-    --accent-hover: #ff9066;
-    --accent-soft: #ff7a4517;
-    --accent-soft-strong: #ff7a452b;
-    --accent-ink: #1a0e06;
-    --accent-text: #ff9a70;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #3b82f617;
+    --accent-soft-strong: #3b82f62b;
+    --accent-ink: #ffffff;
+    --accent-text: #60a5fa;
+    --button-primary: var(--accent);
+    --button-primary-hover: var(--accent-hover);
+    --button-primary-ink: var(--accent-ink);
     --bg: #0d0b0a;
     --bg-deep: #090807;
     --surface: #171412;
@@ -218,9 +230,10 @@ ul {
 /* A focused primary button keeps its own colour language: accent halo, not
    a contrasting ring in another hue. */
 .btn-primary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--button-primary);
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px var(--accent-soft-strong), 0 10px 24px -14px var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--button-primary) 18%, transparent),
+    0 10px 24px -14px var(--button-primary);
 }
 
 .sr-only {
@@ -325,15 +338,15 @@ ul {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 1px 0 #0000000f inset, 0 10px 24px -14px var(--accent);
+  background: var(--button-primary);
+  color: var(--button-primary-ink);
+  box-shadow: 0 1px 0 #0000000f inset, 0 10px 24px -14px var(--button-primary);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--button-primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 1px 0 #0000000f inset, 0 16px 32px -16px var(--accent);
+  box-shadow: 0 1px 0 #0000000f inset, 0 16px 32px -16px var(--button-primary);
 }
 
 .btn-ghost {
@@ -1795,9 +1808,9 @@ ul {
 .mobile-bar .icon-btn {
   width: 46px;
   height: 46px;
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
+  border-color: var(--button-primary);
+  background: var(--button-primary);
+  color: var(--button-primary-ink);
 }
 
 .desktop-float {
@@ -1822,8 +1835,8 @@ ul {
 
 .desktop-float:hover {
   transform: translateY(-2px);
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--button-primary);
+  color: var(--button-primary-ink);
 }
 
 /* ------------------------------------------------------------- motion -- */
