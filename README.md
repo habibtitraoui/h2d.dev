@@ -87,9 +87,8 @@ dependency; it is only needed to run the script locally.
 
 All tokens live at the top of `app/globals.css`:
 
-- **Accent**: burnt copper (`--accent`) for links and highlights; primary action buttons
-  use a separate blue token (`--button-primary`). `--accent-text` is the AA-safe variant
-  used for text on the page background.
+- **Brand colour**: blue (`--accent`) across CTAs, links and highlights. `--accent-text`
+  is the AA-safe variant used for text on the page background.
 - **Type**: `--font-display` (Bricolage Grotesque) for headings, `--font-body`
   (DM Sans) for text, `--font-arabic` (Cairo) applied automatically under `[dir="rtl"]`.
   All three are self-hosted through `next/font/local`, so there are no external font

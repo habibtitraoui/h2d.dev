@@ -48,18 +48,18 @@
   --dur: 240ms;
   --dur-slow: 360ms;
 
-  /* Accent — burnt copper. Light theme value is tuned for AA on paper. */
-  --accent: #b4431e;
-  --accent-hover: #993617;
-  --accent-soft: #b4431e14;
-  --accent-soft-strong: #b4431e24;
-  --accent-ink: #fffaf7;
-  --accent-text: #a03a17;
+  /* Brand accent — blue, with white-safe fills and a readable text variant. */
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #2563eb14;
+  --accent-soft-strong: #2563eb24;
+  --accent-ink: #ffffff;
+  --accent-text: #1d4ed8;
 
-  /* Primary actions use blue, distinct from the copper accent. */
-  --button-primary: #2563eb;
-  --button-primary-hover: #1d4ed8;
-  --button-primary-ink: #ffffff;
+  /* Primary actions share the brand accent. */
+  --button-primary: var(--accent);
+  --button-primary-hover: var(--accent-hover);
+  --button-primary-ink: var(--accent-ink);
 
   /* Surfaces & ink — warm paper */
   --bg: #faf8f5;
@@ -83,12 +83,16 @@
 }
 
 [data-theme='dark'] {
-  --accent: #ff7a45;
-  --accent-hover: #ff9066;
-  --accent-soft: #ff7a4517;
-  --accent-soft-strong: #ff7a452b;
-  --accent-ink: #1a0e06;
-  --accent-text: #ff9a70;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #3b82f617;
+  --accent-soft-strong: #3b82f62b;
+  --accent-ink: #ffffff;
+  --accent-text: #60a5fa;
+
+  --button-primary: var(--accent);
+  --button-primary-hover: var(--accent-hover);
+  --button-primary-ink: var(--accent-ink);
 
   --bg: #0d0b0a;
   --bg-deep: #090807;
@@ -113,12 +117,15 @@
 /* No JavaScript: follow the OS. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --accent: #ff7a45;
-    --accent-hover: #ff9066;
-    --accent-soft: #ff7a4517;
-    --accent-soft-strong: #ff7a452b;
-    --accent-ink: #1a0e06;
-    --accent-text: #ff9a70;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #3b82f617;
+    --accent-soft-strong: #3b82f62b;
+    --accent-ink: #ffffff;
+    --accent-text: #60a5fa;
+    --button-primary: var(--accent);
+    --button-primary-hover: var(--accent-hover);
+    --button-primary-ink: var(--accent-ink);
     --bg: #0d0b0a;
     --bg-deep: #090807;
     --surface: #171412;
