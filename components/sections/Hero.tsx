@@ -85,6 +85,12 @@ export function Hero({ projects }: { projects: CardProject[] }) {
             </div>
           </div>
           <p className="proof-note">{t('hero.proofNote')}</p>
+
+          {/* Decorative portrait plate: a cropped, knocked-out silhouette that sits
+              behind the copy and dissolves into the page. Hidden from assistive tech. */}
+          <div className="hero-portrait" aria-hidden="true">
+            <span />
+          </div>
         </div>
 
         <div

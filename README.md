@@ -67,6 +67,10 @@ Or run **Capture public project screens** under GitHub Actions (manual dispatch 
 
 The script uses fresh browser contexts, makes no form submissions, checks the response, origin and page identity, and rejects authentication/error pages. Both viewports must succeed before replacing a pair. A failed site is reported and does not discard successful captures. Review images before publishing. No browser, GitHub/Vercel credentials or screenshot service is needed at build or request time.
 
+## Hero portrait
+
+The home hero carries a decorative silhouette plate behind the headline. `public/assets/hero/portrait-mask.webp` is the supplied photograph, cropped at the empty studio margin and converted to an alpha mask: the near-white backdrop becomes transparent, so CSS can tint the figure with the active theme's ink colour instead of shipping a separate dark-mode copy. It is one local 11 KB request, `aria-hidden`, and it sits behind the copy with `z-index: -1`, fading into the page rather than ending on a hard crop. Size, position and strength live in `app/globals.css` (`.hero-portrait`, `--portrait-strength`).
+
 ## Verification and deployment
 
 ```sh

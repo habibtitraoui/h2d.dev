@@ -79,6 +79,8 @@
   --focus: #a8401b;
   --success: #1b7a4b;
   --success-soft: #1b7a4b14;
+  /* Hero portrait plate: an ink tint kept faint enough to sit behind copy. */
+  --portrait-strength: 0.20;
   color-scheme: light;
 }
 
@@ -111,6 +113,8 @@
   --focus: #ffb08a;
   --success: #74d9a4;
   --success-soft: #74d9a41a;
+  /* Light on near-black always reads louder than dark on paper. */
+  --portrait-strength: 0.13;
   color-scheme: dark;
 }
 
@@ -140,6 +144,7 @@
     --focus: #ffb08a;
     --success: #74d9a4;
     --success-soft: #74d9a41a;
+    --portrait-strength: 0.13;
     color-scheme: dark;
   }
 }
@@ -532,6 +537,49 @@ ul {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
   align-items: center;
   gap: clamp(32px, 5vw, 64px);
+}
+
+/* Portrait plate — a knocked-out silhouette behind the copy.
+   It is cropped from the original photo, bleeds past the column edge and melts
+   into the paper, so it reads as a backdrop rather than a pasted cut-out. */
+.hero-copy {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-portrait {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-portrait span {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: -22%;
+  block-size: 94%;
+  aspect-ratio: 742 / 1200;
+  background-color: var(--ink);
+  opacity: var(--portrait-strength);
+  -webkit-mask-image: url('/assets/hero/portrait-mask.webp');
+  mask-image: url('/assets/hero/portrait-mask.webp');
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Paper wash: the torso and cropped arms fade out before they reach the proof row.
+   The page behind the hero is a flat --bg, so an opaque gradient equals a mask. */
+.hero-portrait::after {
+  content: '';
+  position: absolute;
+  inset-block: 46% 0;
+  inset-inline: -40%;
+  background: linear-gradient(to bottom, transparent 0%, var(--bg) 82%);
 }
 
 .hero-status {
@@ -1918,6 +1966,11 @@ ul {
     gap: var(--s-7);
   }
 
+  .hero-portrait span {
+    inset-inline-end: 0;
+    block-size: 90%;
+  }
+
   .hero-visual {
     order: 2;
     max-width: 640px;
@@ -2000,6 +2053,14 @@ ul {
 
   .hero h1 {
     font-size: clamp(2.25rem, 10.5vw, 3rem);
+  }
+
+  /* Portrait plate: smaller and lighter, so the headline keeps breathing
+     on a narrow screen. */
+  .hero-portrait span {
+    inset-inline-end: 0;
+    block-size: 72%;
+    opacity: calc(var(--portrait-strength) * 0.85);
   }
 
   .proof {
