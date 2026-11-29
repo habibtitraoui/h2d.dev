@@ -43,11 +43,15 @@ function CardVisual({ project, sizes }: { project: CardProject; sizes: string })
     );
   }
 
-  // No file yet: say so, plainly. No invented mockups.
+  // No file yet. Nothing here pretends to be a screenshot: a skeleton wash,
+  // a "no capture yet" tag, and the real project name and next action.
   return (
     <div className="pending-frame">
-      <ImageOff size={20} aria-hidden="true" />
-      <div>
+      <p className="pending-badge">
+        <ImageOff size={12} aria-hidden="true" />
+        {t('work.noCapture')}
+      </p>
+      <div className="pending-copy">
         <strong>{project.title}</strong>
         <span>{t('work.mockupNote')}</span>
       </div>

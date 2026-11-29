@@ -92,11 +92,32 @@ Instead:
 - `scripts/capture-shots.mjs` (Playwright) captures 1440×900 desktop and 390×844 mobile
   shots at 16:10, WebP, into `public/assets/<slug>/desktop.webp` and `mobile.webp`.
 - `app/page.tsx` checks the filesystem at build time. Until a file exists, the card
-  shows a plainly labelled "No capture yet — open the live project to see it." frame.
-  The moment the file lands, the card renders the real screenshot in the same browser
-  frame as every other project.
+  shows a plainly labelled "No capture yet" placeholder with the project name and a
+  link to the live site. The moment the file lands, the card renders the real
+  screenshot in the same browser frame as every other project.
 
 Run `npm run shots` after installing Playwright, then commit the generated files.
+
+### What shipped without a browser
+
+The build sandbox has no working headless browser and no egress to `*.vercel.app`,
+so `npm run shots` could not run here. Two of the four missing cards were filled
+from assets the projects already publish in their own repositories:
+
+| Card | Source | Note |
+| --- | --- | --- |
+| AMAYA | `public/products/cable-usbc-braided.jpg` from `amaya_dz` | The store's own catalogue photograph, cropped to 16:10. A real product photo, not a capture. |
+| EduFormation landing | `public/og.png` from `EduFormation` | The landing page's own OG hero art, inset on a neutral canvas. |
+
+Still pending, with reasons:
+
+| Card | Why |
+| --- | --- |
+| Outreach dashboard | The repo's only screenshot, `uploads/image-1.png`, is not a sanitised demo: it is a full-page spreadsheet of real prospects — names, work emails, phone numbers, locations and email drafts. Publishing it would leak personal data. `mediaKind` therefore stays `pending`; the card links to the live app instead. Replace with a blurred or seeded demo capture before promoting it. |
+| Brahim Cremaillère | Client project: the repo is private and no imagery is published anywhere reachable. Needs a manual capture. |
+
+`mobile.webp` is not rendered anywhere yet (no component reads it), so no mobile
+shots were produced.
 
 ## 6. Classy House
 

@@ -74,7 +74,8 @@ const copy = {
       live: 'Live',
       caseStudy: 'Case study',
       localFirst: 'Local-first',
-      mockupNote: 'No capture yet — open the live project to see it.',
+      mockupNote: 'Capture in production — open the live project to see it.',
+      noCapture: 'No capture yet',
       types: {
         1: 'Corporate learning platform',
         2: 'Internal tool',
@@ -274,7 +275,8 @@ const copy = {
       live: 'En ligne',
       caseStudy: 'Étude de cas',
       localFirst: 'En local',
-      mockupNote: 'Pas encore de capture — ouvrez le projet en ligne pour le voir.',
+      mockupNote: 'Capture en cours — ouvrez le projet en ligne pour le voir.',
+      noCapture: 'Pas de capture',
       types: {
         1: 'Plateforme de formation',
         2: 'Outil interne',
@@ -474,7 +476,8 @@ const copy = {
       live: 'مباشر',
       caseStudy: 'دراسة حالة',
       localFirst: 'محلي',
-      mockupNote: 'لا توجد لقطة بعد — افتح المشروع المباشر لمشاهدته.',
+      mockupNote: 'اللقطة قيد الإنتاج — افتح المشروع المباشر لمشاهدته.',
+      noCapture: 'لا لقطة بعد',
       types: {
         1: 'منصة تعليم وتدريب',
         2: 'أداة داخلية',

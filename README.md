@@ -78,8 +78,9 @@ npm run shots -- --all        # re-capture everything
 ```
 
 `app/page.tsx` checks the filesystem at build time. A project renders the honest
-"No capture yet" frame until its file exists, then upgrades itself — no code change,
-no fake mockups in the meantime. Playwright is intentionally **not** a project
+"No capture yet" placeholder until its file exists, then upgrades itself — no code
+change, no fake mockups in the meantime. The placeholder is a neutral skeleton wash
+with the project name, never a fabricated interface. Playwright is intentionally **not** a project
 dependency; it is only needed to run the script locally.
 
 ## Design system
