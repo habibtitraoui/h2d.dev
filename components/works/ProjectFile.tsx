@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, BookOpen, Code2, ExternalLink, FileText, LockKeyhole } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Code2, ExternalLink, FileText, LockKeyhole } from 'lucide-react';
 import type { CardProject, GalleryImage } from '../data/media';
 import type { ProjectNotes } from '../data/project-notes';
 import { useI18n } from '../i18n';
@@ -43,10 +43,8 @@ export function ProjectFile({ project, images, notes, next, related }: Props) {
             <dt>{t('archive.access')}</dt><dd><ProjectStatus status={project.status} /></dd>
             <dt>{t('archive.technologies')}</dt><dd><ul className="tags">{project.tags.map((tag) => <li key={tag} dir="auto">{tag}</li>)}</ul></dd>
           </dl>
-          {(project.href || project.code) && <div className="record-links"><h2 className="folio-label">{t('archive.resources')}</h2>
-            {project.href && <a className="btn btn-primary" href={project.href} target="_blank" rel="noopener noreferrer">{t('work.visit')} <ExternalLink size={15} aria-hidden="true" />{tab}</a>}
-            {project.code && <a href={project.code} target="_blank" rel="noopener noreferrer"><Code2 size={16} aria-hidden="true" />{t('archive.openSource')}{tab}</a>}
-            {notes.readme && project.code && <a href={`${project.code}#readme`} target="_blank" rel="noopener noreferrer"><BookOpen size={15} aria-hidden="true" />{t('archive.readme')}{tab}</a>}
+          {project.href && <div className="record-links"><h2 className="folio-label">{t('archive.resources')}</h2>
+            <a className="btn btn-primary" href={project.href} target="_blank" rel="noopener noreferrer">{t('work.visit')} <ExternalLink size={15} aria-hidden="true" />{tab}</a>
           </div>}
           {related && <div className="related"><h2 className="folio-label">{t('archive.related')}</h2><Link href={`/works/${related.slug}`}><span dir="auto">{related.title}</span><ArrowRight size={15} aria-hidden="true" /></Link></div>}
         </aside>

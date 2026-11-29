@@ -29,7 +29,7 @@ The November 2026 index covers **19 projects**: the 13 previous portfolio entrie
 
 ### Adding a project
 
-1. Add a catalogue entry with a unique slug and numeric copy key. Only include public, intentional links. Use `restricted` for non-public workspaces and `source` for repository-only studies.
+1. Add a catalogue entry with a unique slug and numeric copy key. Only include public, intentional links: project pages link to live deployments, never to source repositories. Use `restricted` for non-public workspaces and `source` for repository-only studies.
 2. Add its type and short description to each language in `copy.ts`, and its two documentation sections to `project-notes.ts`. Use public README/implementation evidence, not assumed features. Related projects can link to one another by slug.
 3. For a reviewed public homepage, add it to `public-sites.json` and capture it as described below. For existing case-study imagery, declare an archive gallery with translated captions. **Do not add private records or credentials.**
 4. Build and run the checks. Routes, links, sitemap entries and counts follow the catalogue. An unknown slug returns 404; missing images do not produce broken image URLs.

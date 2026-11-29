@@ -39,7 +39,6 @@ export type Project = {
   /** i18n key of a verified outcome. Omitted when there is no real metric. */
   metricKey?: string;
   href?: string;
-  code?: string;
   mediaKind: MediaKind;
   /** Primary 16:10 visual. */
   image?: string;
@@ -86,7 +85,6 @@ const catalog = [
     metricKey: 'projectOutcome04',
     tags: ['React', 'TypeScript', 'Vite'],
     href: publicSites['mercus-ai'].url,
-    code: 'https://github.com/habibtitraoui/mercus.ai',
     mediaKind: 'screenshot',
     image: '/assets/mercus-ai/screen-01.webp',
     screensDir: 'mercus-ai',
@@ -125,7 +123,6 @@ const catalog = [
     status: 'live',
     tags: ['Next.js', 'Prisma', 'Arabic RTL', 'Tailwind CSS', 'Zod'],
     href: publicSites['amaya-dz'].url,
-    code: 'https://github.com/habibtitraoui/amaya_dz',
     mediaKind: 'pending',
   },
   {
@@ -150,7 +147,6 @@ const catalog = [
     status: 'live',
     tags: ['React', 'TypeScript', 'RTL'],
     href: publicSites['classy-house'].url,
-    code: 'https://github.com/habibtitraoui/classy-house',
     mediaKind: 'product-photo',
     image: '/assets/classy-house/product.webp',
   },
@@ -186,7 +182,6 @@ const catalog = [
     status: 'live',
     tags: ['HTML', 'CSS', 'JavaScript'],
     href: publicSites['puresmile-dental'].url,
-    code: 'https://github.com/habibtitraoui/dental_clinic',
     mediaKind: 'screenshot',
     image: '/assets/puresmile-dental/homepage.webp',
   },
@@ -198,7 +193,6 @@ const catalog = [
     status: 'live',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
     href: publicSites['voilee'].url,
-    code: 'https://github.com/habibtitraoui/voilee',
     mediaKind: 'screenshot',
     image: '/assets/voilee/storefront.webp',
   },
@@ -210,7 +204,6 @@ const catalog = [
     status: 'live',
     tags: ['React', 'Vite', 'Tailwind CSS', 'TypeScript'],
     href: publicSites['edu-formation-landing'].url,
-    code: 'https://github.com/habibtitraoui/EduFormation',
     mediaKind: 'brand-art',
     image: '/assets/edu-formation-landing/desktop.webp',
   },
@@ -237,28 +230,27 @@ const catalog = [
   },
   {
     slug: 'h2d-portfolio', title: 'H2D.dev', category: 'product', key: 14, status: 'live',
-    tags: ['Next.js', 'React', 'TypeScript'], href: publicSites['h2d-portfolio'].url,
-    code: 'https://github.com/habibtitraoui/h2d.dev', mediaKind: 'pending',
+    tags: ['Next.js', 'React', 'TypeScript'], href: publicSites['h2d-portfolio'].url, mediaKind: 'pending',
   },
   {
     slug: 'click-tour', title: 'Click Tour', category: 'lab', key: 15, status: 'source',
-    tags: ['HTML', 'CSS', 'JavaScript'], code: 'https://github.com/habibtitraoui/Click_Tour', mediaKind: 'pending',
+    tags: ['HTML', 'CSS', 'JavaScript'], mediaKind: 'pending',
   },
   {
     slug: 'gst', title: 'Gestion de Stock', category: 'lab', key: 16, status: 'source',
-    tags: ['C#', 'Windows Forms', 'SQL'], code: 'https://github.com/habibtitraoui/gst', mediaKind: 'pending',
+    tags: ['C#', 'Windows Forms', 'SQL'], mediaKind: 'pending',
   },
   {
     slug: 'tmdb', title: 'TMDB explorer', category: 'lab', key: 17, status: 'source',
-    tags: ['React', 'TypeScript', 'Vite'], code: 'https://github.com/habibtitraoui/tmdb', mediaKind: 'pending',
+    tags: ['React', 'TypeScript', 'Vite'], mediaKind: 'pending',
   },
   {
     slug: 'ecommerce', title: 'E-commerce lab', category: 'lab', key: 18, status: 'source',
-    tags: ['React', 'Express', 'Mongoose'], code: 'https://github.com/habibtitraoui/ecommerce', mediaKind: 'pending',
+    tags: ['React', 'Express', 'Mongoose'], mediaKind: 'pending',
   },
   {
     slug: 'p0', title: 'P0 · Solo Leveling Arc', category: 'lab', key: 19, status: 'source',
-    tags: ['Python', 'JavaScript', 'C++'], code: 'https://github.com/habibtitraoui/P0', mediaKind: 'pending',
+    tags: ['Python', 'JavaScript', 'C++'], mediaKind: 'pending',
   },
 ] as const satisfies readonly Project[];
 

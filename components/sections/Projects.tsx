@@ -23,7 +23,9 @@ export function Projects({ projects }: { projects: CardProject[] }) {
         </div>
         <div className="featured-grid">
           {projects.map((project, index) => (
-            <Reveal key={project.slug} index={index}><ProjectCard project={project} featured /></Reveal>
+            /* Only the lead project gets the wide, horizontal card; the rest keep the
+               16:10 card media so their screenshots stay legible. */
+            <Reveal key={project.slug} index={index}><ProjectCard project={project} featured={index === 0} /></Reveal>
           ))}
         </div>
         <Link className="btn btn-primary works-cta" href="/works">{t('archive.allWorks')} <ArrowRight size={16} aria-hidden="true" /></Link>

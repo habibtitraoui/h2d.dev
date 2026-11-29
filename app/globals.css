@@ -1012,6 +1012,12 @@ ul {
   min-height: 100%;
 }
 
+/* The lead card is wide, so give its screen a wider shape: less zoom on the
+   screenshot and a card that does not tower over the two below it. */
+.card--featured .card-media .frame-screen {
+  aspect-ratio: 1.9;
+}
+
 .card-media {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -2232,9 +2238,15 @@ ul {
   text-transform: uppercase;
 }
 
-/* Screenshot rendering: cover + top-anchored reads like a real browser capture */
+/* Screenshot rendering: cover + top-anchored reads like a real browser capture.
+   Card crops anchor to the left edge, so a wide archive screen keeps the page's
+   own headline instead of being cut mid-word. */
 .card-media .frame-screen img,
-.card-media .frame-screen > span > img,
+.card-media .frame-screen > span > img {
+  object-fit: cover;
+  object-position: left top;
+}
+
 .hero-visual .frame-screen img {
   object-fit: cover;
   object-position: top center;
