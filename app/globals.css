@@ -56,6 +56,11 @@
   --accent-ink: #fffaf7;
   --accent-text: #a03a17;
 
+  /* Primary actions use blue, distinct from the copper accent. */
+  --button-primary: #2563eb;
+  --button-primary-hover: #1d4ed8;
+  --button-primary-ink: #ffffff;
+
   /* Surfaces & ink — warm paper */
   --bg: #faf8f5;
   --bg-deep: #f2ede6;
@@ -218,9 +223,10 @@ ul {
 /* A focused primary button keeps its own colour language: accent halo, not
    a contrasting ring in another hue. */
 .btn-primary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--button-primary);
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px var(--accent-soft-strong), 0 10px 24px -14px var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--button-primary) 18%, transparent),
+    0 10px 24px -14px var(--button-primary);
 }
 
 .sr-only {
@@ -325,15 +331,15 @@ ul {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 1px 0 #0000000f inset, 0 10px 24px -14px var(--accent);
+  background: var(--button-primary);
+  color: var(--button-primary-ink);
+  box-shadow: 0 1px 0 #0000000f inset, 0 10px 24px -14px var(--button-primary);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--button-primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 1px 0 #0000000f inset, 0 16px 32px -16px var(--accent);
+  box-shadow: 0 1px 0 #0000000f inset, 0 16px 32px -16px var(--button-primary);
 }
 
 .btn-ghost {
@@ -1795,9 +1801,9 @@ ul {
 .mobile-bar .icon-btn {
   width: 46px;
   height: 46px;
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
+  border-color: var(--button-primary);
+  background: var(--button-primary);
+  color: var(--button-primary-ink);
 }
 
 .desktop-float {
@@ -1822,8 +1828,8 @@ ul {
 
 .desktop-float:hover {
   transform: translateY(-2px);
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--button-primary);
+  color: var(--button-primary-ink);
 }
 
 /* ------------------------------------------------------------- motion -- */
