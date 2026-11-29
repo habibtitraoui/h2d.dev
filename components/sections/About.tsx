@@ -1,9 +1,48 @@
-import { profile } from '../data/portfolio';
+'use client';
+
 import { useI18n } from '../i18n';
+import { Reveal } from '../ui/Reveal';
 
 export function About() {
-  const { t } = useI18n();
-  const title = t('aboutTitle').split('|');
-  const stamp = t('independentByDesign').split('|');
-  return <section className="about-section section-wrap" id="about"><div className="about-stamp"><span>H</span><i>.</i><small>{stamp[0]}<br />{stamp[1]}</small></div><div className="about-copy"><p className="eyebrow mono">{t('aboutEyebrow')}</p><h2>{title.map((line, index) => <span key={line}>{index > 0 && <br />}{index === title.length - 1 ? <span className="muted-heading">{line}</span> : line}</span>)}</h2><p>{t('aboutText1').replace('Habib Titraoui', profile.name)}</p><p>{t('aboutText2')}</p><div className="language-note"><span className="mono">{t('speak')}</span><b>English <i>·</i> Français <i>·</i> العربية</b></div></div></section>;
+  const { t, lines } = useI18n();
+  const title = lines(t('about.title'));
+  const stamp = lines(t('about.stamp'));
+
+  return (
+    <section className="section section--ruled about" id="about">
+      <div className="shell about-inner">
+        <Reveal>
+          <div className="about-stamp" aria-hidden="true">
+            <div>
+              <strong>
+                H<span>.</span>
+              </strong>
+              <small>
+                {stamp[0]}
+                <br />
+                {stamp[1]}
+              </small>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="about-copy">
+          <p className="eyebrow">{t('about.eyebrow')}</p>
+          <h2>
+            {title.map((line) => (
+              <span key={line} className="title-line">
+                {line}
+              </span>
+            ))}
+          </h2>
+          <p>{t('about.text1')}</p>
+          <p>{t('about.text2')}</p>
+          <p className="about-langs">
+            <span className="eyebrow about-langs-label">{t('about.speak')}</span>
+            <b>{t('about.languages')}</b>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
 }

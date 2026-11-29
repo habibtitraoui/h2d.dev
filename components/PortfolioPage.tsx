@@ -1,23 +1,45 @@
 'use client';
 
-import { useState } from 'react';
 import { About } from './sections/About';
 import { Approach } from './sections/Approach';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
 import { Header } from './sections/Header';
 import { Hero } from './sections/Hero';
+import { MobileBar } from './sections/MobileBar';
 import { Projects } from './sections/Projects';
 import { Services } from './sections/Services';
-import { WhatsAppFloat } from './sections/WhatsAppFloat';
+import { Testimonials } from './sections/Testimonials';
 import { LanguageProvider, useI18n } from './i18n';
+import type { CardProject } from './data/media';
 
-export function PortfolioPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  return <LanguageProvider><PortfolioContent menuOpen={menuOpen} onToggle={() => setMenuOpen((open) => !open)} onNavigate={() => setMenuOpen(false)} /></LanguageProvider>;
+export function PortfolioPage({ projects }: { projects: CardProject[] }) {
+  return (
+    <LanguageProvider>
+      <PageChrome projects={projects} />
+    </LanguageProvider>
+  );
 }
 
-function PortfolioContent({ menuOpen, onToggle, onNavigate }: { menuOpen: boolean; onToggle: () => void; onNavigate: () => void }) {
+function PageChrome({ projects }: { projects: CardProject[] }) {
   const { t } = useI18n();
-  return <><a className="skip-link" href="#main">{t('skip')}</a><Header isOpen={menuOpen} onToggle={onToggle} onNavigate={onNavigate} /><main id="main"><Hero /><Services /><Projects /><Approach /><About /><Contact /></main><Footer /><WhatsAppFloat /></>;
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        {t('nav.skip')}
+      </a>
+      <Header />
+      <main id="main">
+        <Hero projects={projects} />
+        <Services />
+        <Projects projects={projects} />
+        <Approach />
+        <About />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+      <MobileBar />
+    </>
+  );
 }

@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "shots": "node scripts/capture-shots.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

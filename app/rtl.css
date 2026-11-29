@@ -1,21 +1,91 @@
-[dir="rtl"] {
-  text-align: right;
+/* Arabic / RTL corrections on top of the logical-property layout.
+   Logical properties (inset-inline, margin-inline, padding-inline) already mirror
+   most spacing; this file handles type, icons and the few physical cases left. */
+
+[dir='rtl'] body {
+  font-family: var(--font-arabic);
 }
 
-[dir="rtl"] :lang(ar) {
-  font-family: Tahoma, Arial, sans-serif;
-  letter-spacing: normal;
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] h3,
+[dir='rtl'] h4,
+[dir='rtl'] .brand,
+[dir='rtl'] .pending-frame strong,
+[dir='rtl'] .proof-item b,
+[dir='rtl'] .about-stamp strong {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  line-height: 1.2;
 }
 
-[dir="rtl"] .language-switcher {
+[dir='rtl'] .eyebrow,
+[dir='rtl'] .card-kicker,
+[dir='rtl'] .tags li,
+[dir='rtl'] .step b,
+[dir='rtl'] .badge-placeholder,
+[dir='rtl'] .footer-bottom,
+[dir='rtl'] .filter-count {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+[dir='rtl'] .hero h1 {
+  font-size: clamp(2.25rem, 5.6vw, 3.75rem);
+  letter-spacing: 0;
+}
+
+[dir='rtl'] .eyebrow::before {
+  /* keep the rule on the inline start edge */
+  order: -1;
+}
+
+/* Directional icons follow the reading direction */
+[dir='rtl'] .link-arrow svg,
+[dir='rtl'] .view-cue svg,
+[dir='rtl'] .card-links svg[data-dir] {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .link-arrow:hover svg {
+  transform: scaleX(-1) translateX(3px);
+}
+
+/* Browsers print URLs left-to-right — keep the chrome readable */
+[dir='rtl'] .frame-url,
+[dir='rtl'] .brand,
+[dir='rtl'] .lang button {
   direction: ltr;
 }
 
-[dir="rtl"] .project-info > p.project-outcome {
-  border-left: 0;
-  border-right: 2px solid #70d49d;
+[dir='rtl'] .brand {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
 }
 
-[dir="rtl"] .footer-links {
+/* Carousel arrows follow the reading direction */
+[dir='rtl'] .hero-nav .icon-btn svg {
+  transform: scaleX(-1);
+}
+
+/* Latin text inside Arabic copy */
+[dir='rtl'] .about-langs b {
+  font-family: var(--font-arabic);
+}
+
+/* Numeric proof values stay LTR so "30%" reads correctly */
+[dir='rtl'] .proof-item b,
+[dir='rtl'] .metric-badge {
   direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir='rtl'] .metric-badge {
+  font-family: var(--font-arabic);
+}
+
+/* Menu panel border radius mirrors the sheet */
+[dir='rtl'] .mobile-menu[data-open='true'] {
+  box-shadow: var(--shadow-lg);
 }

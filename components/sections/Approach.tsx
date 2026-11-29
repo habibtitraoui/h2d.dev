@@ -1,9 +1,49 @@
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { process } from '../data/portfolio';
+'use client';
+
+import { ArrowUpRight } from 'lucide-react';
 import { useI18n } from '../i18n';
+import { Reveal } from '../ui/Reveal';
 
 export function Approach() {
-  const { t } = useI18n();
-  const title = t('approachTitle').split('|');
-  return <section className="approach-section" id="approach"><div className="section-wrap approach-inner"><div className="approach-heading"><p className="eyebrow mono">{t('approachEyebrow')}</p><h2>{title[0]}<br />{title[1].replace(/\.$/, '')}<span className="accent">.</span></h2><p>{t('approachText')}</p><a className="text-link" href="#contact">{t('projectFit')} <ArrowUpRight size={14} /></a></div><div className="steps-list">{process.map(([number]) => <article key={number}><span className="step-number">{number}</span><div><h3>{t(`step${Number(number)}Title`)}</h3><p>{t(`step${Number(number)}Text`)}</p></div><CheckCircle2 className="step-symbol" size={18} /></article>)}</div></div></section>;
+  const { t, lines, list } = useI18n();
+  const title = lines(t('process.title'));
+
+  const steps = ([1, 2, 3, 4] as const).map((index) => {
+    const [heading, text] = list(`process.steps.${index}` as 'process.steps.1');
+    return { index, heading, text };
+  });
+
+  return (
+    <section className="section section--ruled process" id="process">
+      <div className="shell process-inner">
+        <div>
+          <p className="eyebrow">{t('process.eyebrow')}</p>
+          <h2>
+            {title[0]}
+            <br />
+            {title[1]}
+          </h2>
+          <p className="process-intro">{t('process.text')}</p>
+          <p className="process-fit">
+            <a className="link-arrow" href="#contact">
+              {t('process.fit')}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </p>
+        </div>
+
+        <div className="steps">
+          {steps.map((step, index) => (
+            <Reveal key={step.index} index={index} as="article" className="step">
+              <b dir="ltr">{String(step.index).padStart(2, '0')}</b>
+              <div>
+                <h3>{step.heading}</h3>
+                <p>{step.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
