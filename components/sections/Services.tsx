@@ -1,7 +1,24 @@
-import { services } from '../data/portfolio';
+'use client';
+
 import { useI18n } from '../i18n';
 
 export function Services() {
-  const { t } = useI18n();
-  return <section className="service-strip section-wrap" aria-label={t('serviceLabel')}><p className="strip-label mono">{t('services')}</p><div className="service-list">{services.map((_, index) => <span key={index}><b>{String(index + 1).padStart(2, '0')}</b>{t(`service${index + 1}`)}</span>)}</div></section>;
+  const { t, list } = useI18n();
+  const items = list('services.strip');
+
+  return (
+    <section className="service-strip" aria-label={t('services.label')}>
+      <div className="shell service-inner">
+        <p className="eyebrow service-label">{t('services.label')}</p>
+        <ul className="service-list">
+          {items.map((item, index) => (
+            <li key={item}>
+              <b dir="ltr">{String(index + 1).padStart(2, '0')}</b>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }
