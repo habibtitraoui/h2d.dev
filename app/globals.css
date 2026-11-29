@@ -1818,6 +1818,16 @@ ul {
     border-bottom: 1px solid var(--line);
   }
 
+  /* Stacked layout: the media column must get its own height back */
+  .card--featured .card-media {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+
+  .card--featured .card-media .pending-frame {
+    position: absolute;
+  }
+
   .featured-grid {
     grid-template-columns: 1fr;
   }
