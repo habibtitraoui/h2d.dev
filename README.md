@@ -29,7 +29,7 @@ The November 2026 index covers **19 projects**: the 13 previous portfolio entrie
 
 ### Adding a project
 
-1. Add a catalogue entry with a unique slug and numeric copy key. Only include public, intentional links. Use `restricted` for non-public workspaces and `source` for repository-only studies.
+1. Add a catalogue entry with a unique slug and numeric copy key. Only include public, intentional links: project pages link to live deployments, never to source repositories. Use `restricted` for non-public workspaces and `source` for repository-only studies.
 2. Add its type and short description to each language in `copy.ts`, and its two documentation sections to `project-notes.ts`. Use public README/implementation evidence, not assumed features. Related projects can link to one another by slug.
 3. For a reviewed public homepage, add it to `public-sites.json` and capture it as described below. For existing case-study imagery, declare an archive gallery with translated captions. **Do not add private records or credentials.**
 4. Build and run the checks. Routes, links, sitemap entries and counts follow the catalogue. An unknown slug returns 404; missing images do not produce broken image URLs.
@@ -66,6 +66,10 @@ npm run shots -- --all             # refresh all approved public pages
 Or run **Capture public project screens** under GitHub Actions (manual dispatch once the workflow is on the default branch). By default it returns an artifact for review. Optionally save the images to the **requesting non-production branch**; the workflow never pushes to the default branch or deploys the site. `SHOTS_OUTPUT_DIR` overrides the local output directory for staging.
 
 The script uses fresh browser contexts, makes no form submissions, checks the response, origin and page identity, and rejects authentication/error pages. Both viewports must succeed before replacing a pair. A failed site is reported and does not discard successful captures. Review images before publishing. No browser, GitHub/Vercel credentials or screenshot service is needed at build or request time.
+
+## Hero portrait
+
+The home hero carries a decorative silhouette plate behind the headline. `public/assets/hero/portrait-mask.webp` is the supplied photograph, cropped at the empty studio margin and converted to an alpha mask: the near-white backdrop becomes transparent, so CSS can tint the figure with the active theme's ink colour instead of shipping a separate dark-mode copy. It is one local 11 KB request, `aria-hidden`, and it sits behind the copy with `z-index: -1`, fading into the page rather than ending on a hard crop. Size, position and strength live in `app/globals.css` (`.hero-portrait`, `--portrait-strength`).
 
 ## Verification and deployment
 

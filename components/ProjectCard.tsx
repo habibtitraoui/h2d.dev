@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ProjectStatus } from './works/ProjectStatus';
-import { ArrowRight, Code2, ExternalLink, ImageOff, TrendingUp } from 'lucide-react';
+import { ArrowRight, ExternalLink, ImageOff, TrendingUp } from 'lucide-react';
 import type { CardProject } from './data/media';
 import { useI18n } from './i18n';
 import { BrowserFrame, Shot } from './ui/BrowserFrame';
@@ -96,13 +96,6 @@ export function ProjectCard({ project, featured = false }: { project: CardProjec
             <a href={project.href} target="_blank" rel="noopener noreferrer">
               {t('work.visit')}
               <ExternalLink size={13} aria-hidden="true" />
-              <span className="sr-only">({t('common.newTab')})</span>
-            </a>
-          )}
-          {project.code && (
-            <a href={project.code} target="_blank" rel="noopener noreferrer">
-              {t('work.source')}
-              <Code2 size={13} aria-hidden="true" />
               <span className="sr-only">({t('common.newTab')})</span>
             </a>
           )}

@@ -94,7 +94,9 @@
 .index-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) var(--s-5); }
 .work-entry { display: block; height: 100%; }
 .entry-cover { position: relative; overflow: hidden; aspect-ratio: 16/10; border: 1px solid var(--line); border-radius: var(--r-sm); background-color: var(--surface-2); }
-.entry-cover > img { object-fit: cover; object-position: top; transition: transform var(--dur-slow) var(--ease-out); }
+/* Anchor wide screenshots to their top-left corner: the page's own headline
+   stays intact instead of being cropped mid-word. */
+.entry-cover > img { object-fit: cover; object-position: left top; transition: transform var(--dur-slow) var(--ease-out); }
 .work-entry:hover .entry-cover img { transform: scale(1.025); }
 .entry-heading { margin-block: var(--s-3) var(--s-2); gap: var(--s-2); }
 .entry-heading .status { color: var(--ink-muted); font-size: .72rem; }

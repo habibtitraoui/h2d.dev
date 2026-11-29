@@ -9,7 +9,7 @@ export type GalleryImage = {
   caption?: { en: string; fr: string; ar: string };
 };
 
-export type CardProject = Pick<Project, 'slug' | 'title' | 'category' | 'key' | 'status' | 'tags' | 'metricKey' | 'href' | 'code' | 'featured'> & {
+export type CardProject = Pick<Project, 'slug' | 'title' | 'category' | 'key' | 'status' | 'tags' | 'metricKey' | 'href' | 'featured'> & {
   media: { src?: string; mobile?: string; kind?: ScreenKind; ready: boolean };
 };
 
@@ -40,8 +40,8 @@ export function galleryFor(project: Project): GalleryImage[] {
 export function toCardProject(project: Project): CardProject {
   const images = galleryFor(project);
   const cover = images[0];
-  const { slug, title, category, key, status, tags, metricKey, href, code, featured } = project;
-  return { slug, title, category, key, status, tags, metricKey, href, code, featured,
+  const { slug, title, category, key, status, tags, metricKey, href, featured } = project;
+  return { slug, title, category, key, status, tags, metricKey, href, featured,
     media: { src: cover?.src, mobile: images.find((image) => image.kind === 'liveMobile')?.src, kind: cover?.kind, ready: !!cover } };
 }
 
